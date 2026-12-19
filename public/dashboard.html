@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BROADCASTING • Messagerie</title>
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<div class="app" id="app">
+    <aside class="sidebar">
+        <header class="bar">
+            <div class="avatar sm" id="myAvatar"></div>
+            <strong class="grow ellipsis" id="myName">Chargement…</strong>
+            <button class="icon-btn" id="newChatBtn" type="button" title="Contacts et invitations" data-icon="newChat"></button>
+            <button class="icon-btn" id="logoutBtn" type="button" title="Se déconnecter" data-icon="logout"></button>
+        </header>
+        <div class="search"><input id="searchInput" type="search" placeholder="Rechercher" autocomplete="off"></div>
+        <div class="chips" id="chips">
+            <button type="button" class="chip active" data-filter="all">Toutes</button>
+            <button type="button" class="chip" data-filter="unread">Non lues</button>
+            <button type="button" class="chip" data-filter="group">Groupes</button>
+        </div>
+        <div class="list" id="convList"></div>
+
+        <div class="drawer" id="contactsDrawer">
+            <header class="bar">
+                <button class="icon-btn" id="closeDrawerBtn" type="button" title="Retour" data-icon="back"></button>
+                <strong>Contacts</strong>
+            </header>
+            <div class="search"><input id="contactSearch" type="search" placeholder="Rechercher un contact" autocomplete="off"></div>
+            <div class="list" id="contactsList"></div>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="welcome" id="welcome">
+            <div class="welcome-logo" data-icon="chat"></div>
+            <h1>BROADCASTING</h1>
+            <p>Choisissez une discussion pour commencer à écrire ou à appeler.</p>
+        </div>
+
+        <div class="chat hidden" id="chat">
+            <header class="bar">
+                <button class="icon-btn mobile-only" id="backBtn" type="button" title="Retour" data-icon="back"></button>
+                <div class="avatar" id="chatAvatar"></div>
+                <div class="grow min0">
+                    <div class="chat-title ellipsis" id="chatTitle"></div>
+                    <div class="chat-status ellipsis" id="chatStatus"></div>
+                </div>
+                <button class="icon-btn" id="audioCallBtn" type="button" title="Appel vocal" data-icon="phone"></button>
+                <button class="icon-btn" id="videoCallBtn" type="button" title="Appel vidéo" data-icon="video"></button>
+            </header>
+
+            <button type="button" class="join-banner hidden" id="joinBanner"></button>
+
+            <div class="messages" id="messages"></div>
+
+            <div class="emoji-picker hidden" id="emojiPicker">
+                <div class="emoji-tabs" id="emojiTabs"></div>
+                <div class="emoji-grid" id="emojiGrid"></div>
+            </div>
+
+            <footer class="composer">
+                <input type="file" id="fileInput" hidden>
+                <div class="compose-row" id="composeRow">
+                    <button class="icon-btn" id="emojiBtn" type="button" title="Émojis" data-icon="smile"></button>
+                    <button class="icon-btn" id="attachBtn" type="button" title="Joindre un fichier" data-icon="clip"></button>
+                    <textarea id="msgInput" rows="1" maxlength="2000" placeholder="Écrire un message"></textarea>
+                    <button class="round-btn" id="sendBtn" type="button" title="Note vocale" data-icon="mic"></button>
+                </div>
+                <div class="compose-row hidden" id="recordRow">
+                    <button class="icon-btn danger" id="cancelRecordBtn" type="button" title="Annuler" data-icon="trash"></button>
+                    <div class="grow record-state"><span class="dot"></span> Enregistrement <span id="recordTime">0:00</span></div>
+                    <button class="round-btn" id="sendRecordBtn" type="button" title="Envoyer" data-icon="send"></button>
+                </div>
+            </footer>
+        </div>
+    </main>
+</div>
+
+<!-- Appel entrant -->
+<div class="incoming hidden" id="incoming" role="alertdialog" aria-label="Appel entrant">
+    <div class="avatar xl pulse" id="incomingAvatar"></div>
+    <h2 id="incomingName"></h2>
+    <p id="incomingLabel"></p>
+    <div class="incoming-actions">
+        <button type="button" class="call-action red" id="declineBtn"><span data-icon="hangup"></span>Refuser</button>
+        <button type="button" class="call-action green" id="acceptBtn"><span data-icon="phone"></span>Répondre</button>
+    </div>
+</div>
+
+<!-- Appel en cours -->
+<div class="call hidden" id="callScreen">
+    <header class="call-head">
+        <button class="icon-btn" id="minimizeBtn" type="button" title="Réduire" data-icon="minimize"></button>
+        <div class="grow">
+            <div class="call-title" id="callTitle"></div>
+            <div class="call-status" id="callStatus"></div>
+        </div>
+    </header>
+    <div class="call-stage">
+        <div class="call-grid" id="callGrid"></div>
+        <div class="call-waiting" id="callWaiting"><div class="avatar xl pulse" id="waitingAvatar"></div></div>
+        <video class="self hidden" id="localVideo" autoplay muted playsinline></video>
+    </div>
+    <div class="call-controls">
+        <button type="button" class="ctl" id="micBtn" title="Couper le micro" data-icon="mic"></button>
+        <button type="button" class="ctl" id="camBtn" title="Couper la caméra" data-icon="video"></button>
+        <button type="button" class="ctl" id="screenBtn" title="Partager l’écran" data-icon="screen"></button>
+        <button type="button" class="ctl red" id="hangupBtn" title="Raccrocher" data-icon="hangup"></button>
+    </div>
+</div>
+<button type="button" class="call-pill hidden" id="callPill"></button>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/calls.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>
